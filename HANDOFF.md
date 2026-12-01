@@ -15,6 +15,7 @@ Last updated: 2026-11-22.
 - Workshop address, written exactly as on the Google Business Profile (owner,
   2026-12-01): **4 7th Ave, Maitland, Cape Town, 7405** (in the 7th Avenue
   Business Park). Use this exact form everywhere (site, schema, directories).
+- Opening hours (as on the Google profile): Mon–Sat 07:00–20:00, Sun 10:00–19:00.
 - Google Business Profile verified (2026-12-01); the footer of every page links to
   it ("Google reviews"). Copy-paste listing text: `docs/BUSINESS-LISTING.md`.
 - Phone and WhatsApp: **+27 67 617 7735** (one number, one line on the site).
