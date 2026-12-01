@@ -3,7 +3,7 @@
 #   those are then captioned with the suburb. Until then pages show "examples of our work".
 # - profile tags pick example photos that suit the area: compact, family, heritage, coastal, pool, rental, apartment.
 
-WORKSHOP = (-33.9236, 18.4905)  # Unit 4, 7th Avenue Business Park, Maitland
+WORKSHOP = (-33.9236, 18.4905)  # 4 7th Ave, Maitland (7th Avenue Business Park)
 
 REGIONS = ["Near our Maitland workshop", "City Bowl & Atlantic Seaboard", "Southern Suburbs", "Northern Suburbs & Blaauwberg"]
 
@@ -13,7 +13,7 @@ AREAS = [
        intro="Maitland is home base: our workshop is in the 7th Avenue Business Park, so for Maitland homes and businesses we're literally around the corner.",
        homes="Maitland mixes older family houses, small semi-detached homes and light-industrial units. We do as much shopfitting and office work here as home renovation.",
        jobs=["Kitchen refits for older family homes", "Security doors and gates", "Shopfitting and workshop or office fit-outs"],
-       faq=("Can we visit your workshop in Maitland?", "Yes. We're at Unit 4, 7th Avenue Business Park, Maitland. WhatsApp us first so we're there when you arrive, and we can show you materials and finishes.")),
+       faq=("Can we visit your workshop in Maitland?", "Yes. We're at 4 7th Ave, Maitland (in the 7th Avenue Business Park). WhatsApp us first so we're there when you arrive, and we can show you materials and finishes.")),
   dict(slug="woodstock", name="Woodstock", region=0, lat=-33.9280, lon=18.4470, profile=["heritage", "compact", "apartment"],
        intro="Woodstock is one of Cape Town's oldest suburbs, and it sits just down the road from our Maitland workshop, which makes small and large jobs here quick to schedule.",
        homes="Woodstock is full of Victorian semi-detached houses and terraces, plus converted warehouses and loft apartments. Rooms are often narrow, walls are rarely square and original timber doors and windows are worth saving.",

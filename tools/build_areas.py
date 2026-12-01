@@ -101,9 +101,9 @@ def footer(root):
     <p class="footer-big" aria-hidden="true">Sharpline</p>
     <span class="saw" aria-hidden="true"></span>
     <div class="footer-grid mono">
-      <span>© <span id="year">{date.today().year}</span> {E(BRAND)} · Unit 4, 7th Avenue Business Park, Maitland, Cape Town</span>
+      <span>© <span id="year">{date.today().year}</span> {E(BRAND)} · 4 7th Ave, Maitland, Cape Town, 7405</span>
       <span><a href="{root}areas/">Areas we serve</a> · Anywhere in South Africa · <a href="{root}privacy/">Privacy</a></span>
-      <span><a href="tel:{TEL}">{PHONE}</a> · <a href="#top">Back to top ↑</a></span>
+      <span><a href="tel:{TEL}">{PHONE}</a> · <a href="https://maps.app.goo.gl/niwRVW97kVKSbcyAA" target="_blank" rel="noopener">★ Google reviews</a> · <a href="#top">Back to top ↑</a></span>
     </div>
   </div>
 </footer>
@@ -147,7 +147,7 @@ def business_ld(area_name=None):
         "@type": "HomeAndConstructionBusiness", "@id": f"{DOMAIN}/#business", "name": BRAND,
         "url": f"{DOMAIN}/", "telephone": TEL, "image": f"{DOMAIN}/img/kitchen-01.jpg",
         "sameAs": ["https://maps.app.goo.gl/niwRVW97kVKSbcyAA"],
-        "address": {"@type": "PostalAddress", "streetAddress": "Unit 4, 7th Avenue Business Park",
+        "address": {"@type": "PostalAddress", "streetAddress": "4 7th Ave",
                     "addressLocality": "Maitland, Cape Town", "postalCode": "7405", "addressRegion": "Western Cape", "addressCountry": "ZA"},
     }
     if area_name:
@@ -320,7 +320,7 @@ def privacy_page():
     <p class="updated mono">Last updated: {PRIVACY_UPDATED}</p>
 
     <h2>Who we are</h2>
-    <p>{E(BRAND)}, Unit 4, 7th Avenue Business Park, Maitland, Cape Town. Our Information Officer is the owner, Charles Zeka. Contact us on WhatsApp or by phone: <a href="tel:{TEL}">{PHONE}</a>.</p>
+    <p>{E(BRAND)}, 4 7th Ave, Maitland, Cape Town, 7405. Our Information Officer is the owner, Charles Zeka. Contact us on WhatsApp or by phone: <a href="tel:{TEL}">{PHONE}</a>.</p>
 
     <h2>What we collect</h2>
     <ul>
