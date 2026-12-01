@@ -12,8 +12,11 @@ Last updated: 2026-11-22.
 - Owner **Charles Zeka** (founder card photo: glove selfie, `raw/new3/`): 15+ years, ran his own workshop before Sharpline,
   team of 4 permanent + contractors. Selling point: trustworthy, fixed price,
   does the right job until the client is happy.
-- Workshop: Unit 4, 7th Avenue Business Park, Maitland, Cape Town 7405
-  (postcode assumed, not confirmed).
+- Workshop address, written exactly as on the Google Business Profile (owner,
+  2026-12-01): **4 7th Ave, Maitland, Cape Town, 7405** (in the 7th Avenue
+  Business Park). Use this exact form everywhere (site, schema, directories).
+- Google Business Profile verified (2026-12-01); the footer of every page links to
+  it ("Google reviews"). Copy-paste listing text: `docs/BUSINESS-LISTING.md`.
 - Phone and WhatsApp: **+27 67 617 7735** (one number, one line on the site).
 - Email shown on the site: **sharplinewoodworks1@gmail.com** (no domain mailbox yet).
 - Works anywhere in South Africa; suburb pages are examples of recent work areas.
