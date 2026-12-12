@@ -101,6 +101,10 @@ Last updated: 2026-11-22.
 - Both routines are **paused** until the owner
   adds the Claude GitHub App to `sharpline-seo-reports`; then add that repo as a
   routine source and enable it.
+- Area page titles/descriptions (2026-12-12, for clicks): "Renovations & Carpenter in
+  <suburb> | Sharpline" + "Kitchens, cupboards, doors and floors/decks in <suburb>. Free
+  site visit, written fixed-price quote, workshop N min away in Maitland. WhatsApp us
+  photos." Compare CTR in the weekly report from 2026-12-21 on.
 - Analytics: `site/analytics.js` (GA4, Consent Mode; NO cookie banner since 2026-11-22 at the owner's request:
   analytics on by default, opt-out button `data-analytics-optout` on the privacy page; `GA_ID` = `G-QT5TJW291V`, live since
   2026-11-21; the owner's GTM container GTM-NVCR8Z3L points to the same ID but is NOT

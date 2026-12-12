@@ -162,9 +162,15 @@ def area_page(a, i, caps, nearby):
     far = a.get("far", False)
     photos, real = pick_photos(a, i)
     # optional per-suburb overrides in areas_data.py ("title", "description"), e.g. set by the SEO review
-    title = a.get("title") or f"Carpenter & Renovations in {name} | {BRAND}"
-    desc = a.get("description") or (f"Renovation and woodwork in {name}, Cape Town: kitchens, built-in cupboards, doors, garage doors"
-            f"{', pool decks' if 'pool' in a['profile'] else ''} and furniture. " + ("Based in Maitland, Cape Town, working across South Africa." if far else f"Workshop {mins} min away in Maitland.") + " Quotes 24/7, fixed prices.")
+    # Written for clicks in Google (2026-12-12): the search words people use ("renovations <suburb>", "carpenter <suburb>")
+    # first, a short brand, and concrete reasons to click. Per-suburb "title"/"description" in areas_data.py still win.
+    title = a.get("title") or f"Renovations & Carpenter in {name} | Sharpline"
+    outdoor = "pool" in a["profile"] or "coastal" in a["profile"]
+    desc = a.get("description") or (
+        f"Custom furniture, kitchens and carpentry projects in {name}, built in our Cape Town workshop. "
+        "Scope and price agreed upfront. WhatsApp us your project." if far else
+        f"Kitchens, cupboards, doors and {'decks' if outdoor else 'floors'} in {name}. Free site visit, written fixed-price quote, "
+        f"workshop {mins} min away in Maitland. WhatsApp us photos.")
     canonical = f"{DOMAIN}/areas/{slug}/"
     local = LOCAL[slug]
     faqs = [a["faq"], *local["faqs"], *EXTRA_FAQS.get(slug, [])]
@@ -263,8 +269,9 @@ def area_page(a, i, caps, nearby):
 
 def hub_page():
     root = "../"
-    title = f"Areas we serve | {BRAND}"
-    desc = "Carpentry and renovation from our workshop in Maitland, Cape Town, for projects anywhere in South Africa. Examples of recent work areas: Woodstock, Observatory, Gardens, Sea Point, Rondebosch, Pinelands, Milnerton and more."
+    title = "Carpenter & Renovations Across Cape Town | Sharpline"
+    desc = ("Carpentry and renovations across Cape Town from our Maitland workshop. Pick your suburb: kitchens, cupboards, "
+            "doors, floors. Free site visit, fixed-price quote.")
     groups = ""
     for ri, rname in enumerate(REGIONS):
         items = "".join(f'<li><a href="{x["slug"]}/"><b>{E(x["name"])}</b><span>{"Projects outside the Western Cape" if x.get("far") else f"~{road(x)[1]} min from the workshop"}</span></a></li>'
