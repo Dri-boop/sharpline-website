@@ -152,9 +152,13 @@ LOCAL = {
     faqs=[("How do I keep sand and wind out around my doors?", "Well-fitted frames, good seals and solid hardware make a big difference in Table View's wind."),
           ("Will a timber garage door survive near the beach?", "With the right timber, finish and stainless hardware, yes, but it needs regular maintenance. Aluminium is a low-maintenance option.")]),
   "khayelitsha": dict(
-    text="Khayelitsha is one of Cape Town's largest townships, with family homes of every size, from small starter houses to large homes extended over the years. Storage is often short as families grow, so well-planned built-in cupboards make a big difference. Our Khayelitsha photos show sliding wardrobes with open shelving, a shelf tower, and the shelves and rails inside.",
+    text="Khayelitsha is one of Cape Town's largest townships, with family homes of every size, from small starter houses to large homes extended over the years. Storage is often short as families grow, so well-planned built-in cupboards make a big difference. Our Khayelitsha photos show a dark garage door with window panels on a double-storey home, sliding wardrobes with open shelving, a shelf tower, and the shelves and rails inside.",
     faqs=[("Can you build sliding wardrobes in small bedrooms?", "Yes. In Khayelitsha we've built sliding-door wardrobes with shelves and rails. Sliding doors save space because they don't swing open."),
           ("Can you build cupboards in an extended room?", "Yes. We measure the new room and build cupboards to fit it exactly.")]),
+  "gugulethu": dict(
+    text="Gugulethu lies between the N2 and Nyanga, on the Cape Flats side of the city. Its name comes from the isiXhosa for \"our pride\". In a compact lounge, one long, low unit under the TV keeps cables, magazines and equipment out of the way and leaves the floor open. The living room in our Gugulethu photos has a unit with two doors, two drawers and an open shelf, plus a round table in the same ribbed finish.",
+    faqs=[("Can you make a coffee table to match my TV unit?", "Yes. We can use the same finish, colour and edge shape on both, so they look like a set."),
+          ("What is a fluted finish?", "Rows of narrow, rounded ribs on the front of the furniture. It also works on curves, and we can paint it in the colour you choose.")]),
   "langa": dict(
     text="Langa, founded in the 1920s, is Cape Town's oldest township, just beside Pinelands and only minutes from our Maitland workshop. Homes are compact, and many have backyard units and extensions. A well-planned kitchenette, built-in cupboards and a tidy bathroom vanity make the most of small spaces. Our Langa photo shows finishing touches and the clean-up after a job.",
     faqs=[("Can you fit a kitchenette in a backyard unit?", "Yes. We plan compact kitchenettes with storage, a sink and space for appliances."),

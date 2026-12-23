@@ -160,6 +160,9 @@ Last updated: 2026-11-22.
   Pinelands; floor-04/05 + video `bantry-herringbone.mp4` Bantry Bay (new
   suburb page); floor-06..09 Mowbray (before/after); floor-10 + outdoor-07
   Rondebosch; outdoor-05/06 Camps Bay. Area pages show up to 9 real photos.
+- New photos 2026-12-23 (suburbs given by the owner): doors-23/24 Khayelitsha
+  (doors-24 cropped to hide the neighbour's house number); tv-06/07 Gugulethu
+  (new suburb page, 49 areas in total).
 - NOT used yet: three professional-looking Bantry Bay shots
   (`raw/new3/*PRO-PHOTO*`). Ask the owner whether we have the photographer's
   permission; if yes, caption them as the floor only.

@@ -207,7 +207,7 @@ AREAS += [
   dict(slug="khayelitsha", name="Khayelitsha", region=2, lat=-34.0400, lon=18.6770, profile=["family", "compact"],
        intro="We've fitted built-in wardrobes in Litha Park, Khayelitsha, and we're about 25 minutes away from our Maitland workshop.",
        homes="Khayelitsha has family homes of every size, many extended over the years, where built-in cupboards, kitchens and solid doors make the most of every room.",
-       jobs=["Sliding-door built-in wardrobes", "Kitchen cupboards", "Doors, security doors and gates"],
+       jobs=["Sliding-door built-in wardrobes", "Garage doors", "Kitchen cupboards", "Security doors and gates"],
        faq=("Have you worked in Khayelitsha before?", "Yes. We've built and fitted sliding-door wardrobes with shelving in Litha Park, and we're happy to quote for homes anywhere in Khayelitsha.")),
   dict(slug="langa", name="Langa", region=0, lat=-33.9450, lon=18.5280, profile=["compact", "family"],
        intro="Langa is about 10 minutes from our Maitland workshop, and we've recently finished a kitchenette and bathroom job there.",
@@ -241,7 +241,7 @@ REAL_PHOTOS = {
   "green-point": ["kitchen-36", "kitchen-37"],
   "brooklyn": ["kitchen-09"],
   "athlone": ["kitchen-17"],
-  "khayelitsha": ["wardrobe-13", "wardrobe-14", "wardrobe-06", "wardrobe-07", "wardrobe-08"],
+  "khayelitsha": ["doors-23", "doors-24", "wardrobe-13", "wardrobe-14", "wardrobe-06", "wardrobe-07", "wardrobe-08"],
   "langa": ["team-02"],
   "blue-downs": ["kitchen-29", "team-03"],
   "lansdowne": ["kitchen-11"],
@@ -286,8 +286,19 @@ AREAS += [
        jobs=["Roof and structural carpentry", "Renovations", "Larger fit-out projects"],
        faq=("Do you work in the Eastern Cape?", "Yes. We've completed a roof project at Southridge in the Eastern Cape. Send us the project details and we'll tell you how we can help.")),
 ]
+REAL_PHOTOS["gugulethu"] = ["tv-07", "tv-06"]
 REAL_PHOTOS["durban"] = ["furniture-17", "furniture-16"]
 REAL_PHOTOS["eastern-cape"] = ["roof-01", "roof-02"]
 for _a in AREAS:
     if _a["slug"] in REAL_PHOTOS:
         _a["real_photos"] = REAL_PHOTOS[_a["slug"]]
+
+# ---------- Gugulethu (photos from the owner, 2026-12-23) ----------
+AREAS += [
+  dict(slug="gugulethu", name="Gugulethu", region=2, lat=-33.9830, lon=18.5700, profile=["family", "compact"],
+       intro="We've made a fluted TV unit and coffee table for a home in Gugulethu.",
+       homes="Gugulethu has mostly compact family homes, many with rooms added on over the years, where furniture made to size saves space.",
+       jobs=["TV units and coffee tables", "Built-in cupboards", "Kitchen units"],
+       real_photos=REAL_PHOTOS["gugulethu"],
+       faq=("Have you done work in Gugulethu?", "Yes. We made a white fluted TV unit with curved ends and a round coffee table to match for a living room there.")),
+]
