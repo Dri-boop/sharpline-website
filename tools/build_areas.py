@@ -5,9 +5,9 @@ Run from the project folder:   python tools/build_areas.py
 Edit suburb content in tools/areas_data.py. When Charles confirms a real project in a suburb, add
 real_photos=["kitchen-07", ...] to that suburb's entry: those photos are then captioned with the suburb.
 Optional per-suburb "title" and "description" keys replace the default <title> and meta description.
-Also builds the privacy policy page (site/privacy/index.html).
+Also builds the privacy policy page (site/privacy/index.html) and the service pages (tools/services_data.py).
 """
-import html, json, math, os, re, sys
+import hashlib, html, json, math, os, re, sys
 from datetime import date
 from PIL import Image
 
@@ -16,6 +16,7 @@ sys.path.insert(0, HERE)
 from areas_data import AREAS, REGIONS, WORKSHOP  # noqa: E402
 from areas_local import LOCAL
 from areas_text import EXTRA_FAQS  # extra suburb-specific FAQs (SEO session)
+from services_data import SERVICES  # /<service>/ and /areas/<suburb>/<service>/ (SEO session)
 
 SITE = os.path.join(HERE, "..", "site")
 DOMAIN = "https://sharplinerenovation.co.za"   # TODO: real domain
@@ -24,6 +25,8 @@ PHONE = "+27 67 617 7735"
 TEL = "+27676177735"
 PRIVACY_UPDATED = "22 November 2026"   # change when the privacy policy text changes
 E = html.escape
+# changes whenever styles.css changes, so browsers never show a new page with an old saved style file
+CSS_V = hashlib.md5(open(os.path.join(SITE, "styles.css"), "rb").read().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 PHOTO_POOLS = {
     "pool":      ["outdoor-01", "outdoor-02"],
@@ -135,7 +138,7 @@ def head(title, desc, canonical, root, ld):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}styles.css">
+<link rel="stylesheet" href="{root}styles.css?v={CSS_V}">
 <script type="application/ld+json">
 {json.dumps(ld, indent=1, ensure_ascii=False)}
 </script>
@@ -153,6 +156,19 @@ def business_ld(area_name=None):
     if area_name:
         d["areaServed"] = {"@type": "Place", "name": f"{area_name}, Cape Town"}
     return d
+
+
+def service_links(root, area=None, current=None):
+    """One line of links to the service pages; on a suburb page it points to that suburb's own service page if there is one."""
+    out = []
+    for s, v in SERVICES.items():
+        if s == current:
+            continue
+        own = area in v["pages"] and area is not None
+        url = f"{root}areas/{area}/{s}/" if own else f"{root}{s}/"
+        text = v["label"] + (f" in {next(x['name'] for x in AREAS if x['slug'] == area)}" if own else "")
+        out.append(f'<a href="{url}">{E(text)}</a>')
+    return " · ".join(out)
 
 
 def area_page(a, i, caps, nearby):
@@ -237,7 +253,7 @@ def area_page(a, i, caps, nearby):
   <div class="wrap">
     <h2 class="sec-title">Working in {E(name)}</h2>
     <p>{E(local["text"])}</p>
-    <p class="area-svc mono"><a href="{root}#services">Kitchens · Built-in cupboards · Doors &amp; garage doors · Furniture · Decks · Renovations →</a></p>
+    <p class="area-svc mono">{service_links(root, slug)}</p>
   </div>
 </section>
 
@@ -257,6 +273,119 @@ def area_page(a, i, caps, nearby):
         <ul class="mono">{nb}</ul>
         <p class="areas-all"><a href="../">All areas →</a></p>
       </div>
+    </div>
+  </div>
+</section>
+</main>
+{footer(root)}
+</body>
+</html>
+'''
+
+
+def full_captions():
+    """photo name -> (caption, confirmed suburb or None), from the home page gallery."""
+    t = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
+    out = {}
+    for name, cap, place in re.findall(r'img/([a-z]+-\d+)-sm\.jpg".*?<figcaption class="mono">(.*?)(?: <span>· (.*?)</span>)?</figcaption>', t):
+        out[name] = (html.unescape(cap), html.unescape(place) or None)
+    return out
+
+
+def service_url(svc, slug):
+    return f"{DOMAIN}/areas/{slug}/{svc}/" if slug else f"{DOMAIN}/{svc}/"
+
+
+def service_page(svc, slug, caps):
+    v = SERVICES[svc]
+    k, label_, area_name = v["pages"][slug], v["label"], {x["slug"]: x["name"] for x in AREAS}
+    a = next((x for x in AREAS if x["slug"] == slug), None)
+    name = a["name"] if a else "Cape Town"
+    root = "../../../" if a else "../"
+    canonical = service_url(svc, slug)
+    crumbs = [("Home", f"{DOMAIN}/", root)]
+    if a:
+        crumbs += [("Areas", f"{DOMAIN}/areas/", "../../"), (name, f"{DOMAIN}/areas/{slug}/", "../")]
+    crumb_html = " / ".join(f'<a href="{h}">{E(n)}</a>' for n, _, h in crumbs) + f" / <span>{E(label_)}</span>"
+    items = [(n, u) for n, u, _ in crumbs] + [(label_, canonical)]
+    ld = {"@context": "https://schema.org", "@graph": [
+        business_ld(a["name"] if a else None),
+        {"@type": "Service", "name": f"{v['h1']} {name}", "serviceType": v["kind"], "url": canonical,
+         "provider": {"@id": f"{DOMAIN}/#business"},
+         "areaServed": {"@type": "Place", "name": f"{name}, Cape Town" if a else name}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in k["faqs"]]},
+    ]}
+    figs = ""
+    for p in k["photos"]:
+        w, h = Image.open(os.path.join(SITE, "img", f"{p}-sm.jpg")).size
+        cap, place = caps[p]
+        label = f"{cap} · {place}" if place else cap
+        alt = f"{cap}, {'in ' + place + ', ' if place else ''}by {BRAND}"
+        figs += (f'<figure><img src="{root}img/{p}-sm.jpg" width="{w}" height="{h}" loading="lazy" decoding="async" '
+                 f'alt="{E(alt)}"><figcaption class="mono">{E(label)}</figcaption></figure>')
+    points = "".join(f"<li><h3>{E(n)}</h3><p>{E(d)}</p></li>" for n, d in k["points"])
+    faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(ans)}</p></details>" for q, ans in k["faqs"])
+    note = k.get("note", "From our projects across Cape Town.")
+    others = [s for s in v["pages"] if s and s != slug]
+    if a:
+        side_title = "More from us"
+        side = (f'<li><a href="{root}{svc}/">All about our {E(label_.lower())}</a></li><li><a href="../">Other work in {E(name)}</a></li>'
+                + "".join(f'<li><a href="../../{s}/{svc}/">{E(label_)} in {E(area_name[s])}</a></li>' for s in others))
+    else:
+        side_title = f"{label_} by area" if others else "Where we've done this"
+        done = [x for x in AREAS if x["slug"] not in others and any(p.startswith(v["own"]) for p in x.get("real_photos", []))]
+        side = ("".join(f'<li><a href="../areas/{s}/{svc}/">{E(area_name[s])}</a></li>' for s in others)
+                + "".join(f'<li><a href="../areas/{x["slug"]}/">{E(x["name"])}</a></li>' for x in done))
+    side_box = (f'<div class="areas" style="margin-top:28px"><h3 class="mono">{E(side_title)}</h3>'
+                f'<ul class="mono">{side}</ul></div>') if side else ""
+    return f'''{head(k["title"], k["description"], canonical, root, ld)}
+<body class="service" data-area="{E(name)}">
+{header(root)}
+<main id="main">
+<section class="area-hero">
+  <div class="wrap">
+    <nav class="crumbs mono" aria-label="Breadcrumb">{crumb_html}</nav>
+    <h1>{E(v["h1"])} <span class="hl">{E(name)}</span></h1>
+    <p class="area-lede">{E(k["lede"])}</p>
+    <div class="hero-actions">
+      <a class="btn btn--wa" href="#" data-wa-area>{E(v["cta"])}</a>
+      <a class="btn btn--ghost" href="tel:{TEL}">Call {PHONE}</a>
+    </div>
+  </div>
+</section>
+<div class="saw saw--band" aria-hidden="true"></div>
+
+<section class="sec work">
+  <div class="wrap">
+    <h2 class="sec-title">{E(v["gallery"])}</h2>
+    <p class="area-note">{E(note)}</p>
+    <div class="area-gallery">{figs}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title">{E(k["heading"])}</h2>
+    <ul class="area-services">{points}</ul>
+    <p class="area-svc mono" style="margin-top:22px"><a href="{root}#prices">How it works: from first photo to fixed price →</a></p>
+    <p class="area-svc mono">Also: {service_links(root, slug, svc)}</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap area-two">
+    <div>
+      <h2 class="sec-title">{E(v["questions"])}</h2>
+      <div class="faq">{faq_html}</div>
+    </div>
+    <div>
+      <div class="advice">
+        <h3>Not sure? Ask Charles.</h3>
+        <a class="btn btn--wa" href="#" data-wa-area>{E(v["photo_cta"])}</a>
+      </div>
+      {side_box}
     </div>
   </div>
 </section>
@@ -384,6 +513,13 @@ def main():
     os.makedirs(os.path.join(SITE, "privacy"), exist_ok=True)
     open(os.path.join(SITE, "privacy", "index.html"), "w", encoding="utf-8").write(privacy_page())
 
+    fcaps = full_captions()
+    services = [(svc, slug) for svc, v in SERVICES.items() for slug in v["pages"]]
+    for svc, slug in services:
+        d = os.path.join(SITE, "areas", slug, svc) if slug else os.path.join(SITE, svc)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(service_page(svc, slug, fcaps))
+
     # home page: area links
     hp = os.path.join(SITE, "index.html")
     t = open(hp, encoding="utf-8").read()
@@ -404,11 +540,11 @@ def main():
 
     # sitemap
     today = date.today().isoformat()
-    urls = [f"{DOMAIN}/", f"{DOMAIN}/areas/"] + [f"{DOMAIN}/areas/{a['slug']}/" for a in AREAS]
+    urls = [f"{DOMAIN}/", f"{DOMAIN}/areas/"] + [f"{DOMAIN}/areas/{a['slug']}/" for a in AREAS] + [service_url(*s) for s in services]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
          "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write(sm)
-    print(f"built {len(AREAS)} area pages + hub; sitemap has {len(urls)} URLs")
+    print(f"built {len(AREAS)} area pages + hub + {len(services)} service pages; sitemap has {len(urls)} URLs")
 
 
 if __name__ == "__main__":

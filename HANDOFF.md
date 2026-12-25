@@ -105,6 +105,15 @@ Last updated: 2026-11-22.
   <suburb> | Sharpline" + "Kitchens, cupboards, doors and floors/decks in <suburb>. Free
   site visit, written fixed-price quote, workshop N min away in Maitland. WhatsApp us
   photos." Compare CTR in the weekly report from 2026-12-21 on.
+- Service pages (2026-12-25, owner's request): `/kitchens/`, `/built-in-cupboards/`, `/doors/`,
+  `/decks/`, `/wooden-floors/`, `/custom-furniture/`, `/tv-units/`, `/attic-conversions/`; content in
+  `SERVICES` in `tools/services_data.py`. Compare their impressions about one month after publishing.
+  Door photos that show a house number (doors-02, 03, 06) are left out on purpose.
+- Kitchens pages (2026-12-25, owner's request): `/kitchens/`, `/areas/durbanville/kitchens/`,
+  `/areas/bellville/kitchens/`; content in `tools/services_data.py`, built by `build_areas.py`.
+  Suburb + service pages only where Search Console shows real searches (these two had 140
+  kitchen impressions in 28 days), each with its own text, photos and FAQs. Do not add one
+  for every suburb: Google treats near-copies as doorway pages.
 - Analytics: `site/analytics.js` (GA4, Consent Mode; NO cookie banner since 2026-11-22 at the owner's request:
   analytics on by default, opt-out button `data-analytics-optout` on the privacy page; `GA_ID` = `G-QT5TJW291V`, live since
   2026-11-21; the owner's GTM container GTM-NVCR8Z3L points to the same ID but is NOT
